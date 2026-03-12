@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDS con VOZ — Campaña Representación Estudiantil UTP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:     #0D0D0D;
+  --paper:   #F4F0E8;
+  --lime:    #C8F135;
+  --orange:  #FF5C1A;
+  --cream:   #FAF8F3;
+  --mid:     #6B6560;
+  --border:  rgba(13,13,13,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--orange);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: multiply;
+}
+.cursor.big { width: 48px; height: 48px; background: var(--lime); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  backdrop-filter: blur(12px);
+  background: rgba(244,240,232,0.85);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--ink);
+}
+.nav-logo span { color: var(--orange); }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--mid);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--orange); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.03) 60px);
+}
+
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--lime);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 11vw, 160px);
+  line-height: 0.88;
+  color: var(--paper);
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.hero-title .accent { color: var(--lime); display: block; }
+.hero-title .stroke {
+  -webkit-text-stroke: 2px var(--paper);
+  color: transparent;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tagline {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(244,240,232,0.6);
+  margin-top: 28px;
+  max-width: 360px;
+  line-height: 1.5;
+  position: relative; z-index: 1;
+  animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s both;
+}
+
+.hero-right {
+  background: var(--lime);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right::after {
+  content: 'TDS';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 260px;
+  color: rgba(0,0,0,0.07);
+  position: absolute;
+  bottom: -30px; right: -20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 8px 16px;
+  border-radius: 2px;
+  margin-bottom: 40px;
+  width: fit-content;
+  animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.05s both;
+}
+
+.hero-slogan {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.0;
+  color: var(--ink);
+  margin-bottom: 32px;
+  position: relative; z-index: 1;
+  animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+
+.pill-group {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  position: relative; z-index: 1;
+  animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+}
+
+.pill {
+  background: rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.25s;
+}
+.pill:hover { background: var(--ink); color: var(--lime); }
+
+/* ── SECTION BASE ── */
+.section {
+  padding: 100px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.s-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--mid);
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.s-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 80px;
+}
+
+.s-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.9;
+  margin-bottom: 56px;
+  letter-spacing: -1px;
+}
+.s-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--orange);
+}
+
+/* ── DIVIDER BAND ── */
+.band {
+  background: var(--ink);
+  padding: 28px 48px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.band-inner {
+  display: inline-flex;
+  gap: 48px;
+  animation: marquee 18s linear infinite;
+}
+.band-item {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: var(--paper);
+  opacity: 0.6;
+}
+.band-item.hi { color: var(--lime); opacity: 1; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── PROPUESTAS ── */
+.prop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.prop-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  cursor: none;
+}
+
+.prop-card:hover { transform: scale(1.02); z-index: 2; }
+
+.prop-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.prop-card:hover::before { transform: scaleX(1); }
+
+.prop-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--mid);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.prop-icon {
+  font-size: 36px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.prop-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.prop-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mid);
+}
+
+/* ── DISCURSO ── */
+.discurso-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2px;
+  align-items: start;
+}
+
+.discurso-nav {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.d-tab {
+  padding: 20px 24px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  cursor: none;
+  transition: all 0.25s;
+}
+.d-tab.active {
+  background: var(--ink);
+  color: var(--lime);
+}
+.d-tab-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+.d-tab h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+.d-tab-time {
+  font-size: 11px;
+  opacity: 0.5;
+  margin-top: 4px;
+}
+
+.discurso-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.d-block {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 40px 44px;
+  display: none;
+}
+.d-block.visible { display: block; }
+
+.d-block-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.d-block p {
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.d-block p strong {
+  font-weight: normal;
+  background: var(--lime);
+  padding: 0 4px;
+}
+
+.d-tip {
+  margin-top: 24px;
+  background: rgba(255,92,26,0.06);
+  border-left: 3px solid var(--orange);
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--mid);
+  font-style: italic;
+  border-radius: 0 6px 6px 0;
+}
+
+/* ── REDES ── */
+.redes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.red-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 36px 32px;
+}
+
+.red-platform {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--mid);
+  margin-bottom: 8px;
+}
+
+.red-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+  line-height: 1;
+}
+
+.post-item {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.post-item:last-child { border-bottom: 1px solid var(--border); }
+
+.post-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.post-item p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mid);
+}
+
+/* ── TIPS ── */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.tip-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.tip-card:hover { background: var(--ink); color: var(--paper); }
+.tip-card:hover .tip-num { color: var(--lime); }
+.tip-card:hover p { color: rgba(244,240,232,0.7); }
+
+.tip-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  color: rgba(0,0,0,0.08);
+  line-height: 1;
+  margin-bottom: 16px;
+  transition: color 0.3s;
+}
+
+.tip-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mid);
+  transition: color 0.3s;
+}
+.tip-card p strong { font-weight: 600; color: var(--ink); }
+.tip-card:hover p strong { color: var(--paper); }
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--ink);
+  padding: 120px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: 'VOTA';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 400px;
+  color: rgba(255,255,255,0.02);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 10vw, 120px);
+  line-height: 0.9;
+  color: var(--paper);
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+.cta-title span { color: var(--lime); }
+
+.cta-sub {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(244,240,232,0.5);
+  max-width: 480px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+  position: relative; z-index: 1;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 3px;
+  padding: 18px 48px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: transform 0.25s, background 0.25s;
+  position: relative; z-index: 1;
+}
+.cta-btn:hover { background: var(--orange); color: var(--paper); transform: scale(1.04); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+footer .f-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--paper);
+}
+footer .f-logo span { color: var(--lime); }
+footer p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(244,240,232,0.3);
+  text-align: right;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { min-height: 60vh; }
+  .prop-grid { grid-template-columns: 1fr; }
+  .discurso-wrap { grid-template-columns: 1fr; }
+  .discurso-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  .redes-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .section { padding: 60px 24px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+  footer p { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TDS <span>con VOZ</span></div>
+  <div class="nav-links">
+    <a href="#propuestas">Propuestas</a>
+    <a href="#discurso">Discurso</a>
+    <a href="#redes">Redes</a>
+    <a href="#foro">Foro</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Representación estudiantil · UTP · 2025</div>
+    <div class="hero-title">
+      TU<br>
+      <span class="accent">VOZ</span>
+      <span class="stroke">EN EL</span>
+      COMITÉ
+    </div>
+    <p class="hero-tagline">Porque el currículo que estudias debería diseñarse <em>contigo</em>, no solo para ti.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-badge">● Tecnología en Desarrollo del Software</div>
+    <div class="hero-slogan">Código<br>con<br>propósito.<br>Voz que<br>representa.</div>
+    <div class="pill-group">
+      <div class="pill">Plan de estudios real</div>
+      <div class="pill">Comunicación abierta</div>
+      <div class="pill">Mejores prácticas</div>
+      <div class="pill">Tu semestre, tu decisión</div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-inner">
+    <span class="band-item hi">TDS CON VOZ</span>
+    <span class="band-item">COMITÉ CURRICULAR</span>
+    <span class="band-item">UTP PEREIRA</span>
+    <span class="band-item hi">REPRESENTACIÓN ESTUDIANTIL</span>
+    <span class="band-item">FACULTAD DE INGENIERÍAS</span>
+    <span class="band-item">2025</span>
+    <span class="band-item hi">TDS CON VOZ</span>
+    <span class="band-item">COMITÉ CURRICULAR</span>
+    <span class="band-item">UTP PEREIRA</span>
+    <span class="band-item hi">REPRESENTACIÓN ESTUDIANTIL</span>
+    <span class="band-item">FACULTAD DE INGENIERÍAS</span>
+    <span class="band-item">2025</span>
+  </div>
+</div>
+
+<!-- PROPUESTAS -->
+<div class="section" id="propuestas">
+  <div class="s-label">02 — Propuestas</div>
+  <div class="s-title">Lo que voy<br>a <em>hacer</em></div>
+
+  <div class="prop-grid">
+    <div class="prop-card">
+      <div class="prop-num">P — 01</div>
+      <span class="prop-icon">📋</span>
+      <h3>Actualización del currículo</h3>
+      <p>Proponer al comité la inclusión de tecnologías actuales del mercado — cloud, DevOps, IA aplicada — y revisar materias que el sector tech ya dejó atrás.</p>
+    </div>
+    <div class="prop-card">
+      <div class="prop-num">P — 02</div>
+      <span class="prop-icon">🔗</span>
+      <h3>Puente real docentes–estudiantes</h3>
+      <p>Canal formal y periódico donde los estudiantes eleven inquietudes al comité con respuestas concretas, no silencios.</p>
+    </div>
+    <div class="prop-card">
+      <div class="prop-num">P — 03</div>
+      <span class="prop-icon">📢</span>
+      <h3>Rendición de cuentas mensual</h3>
+      <p>Publicar cada mes qué se trató en el comité curricular. Que ningún estudiante quede sin saber qué se decide sobre su programa.</p>
+    </div>
+    <div class="prop-card">
+      <div class="prop-num">P — 04</div>
+      <span class="prop-icon">🏆</span>
+      <h3>Mejores prácticas empresariales</h3>
+      <p>Gestionar convenios con empresas tech en Pereira y el Eje Cafetero. Más opciones, mejor acompañamiento, práctica que prepare de verdad.</p>
+    </div>
+    <div class="prop-card">
+      <div class="prop-num">P — 05</div>
+      <span class="prop-icon">💻</span>
+      <h3>Herramientas del sector real</h3>
+      <p>Gestionar acceso a licencias educativas: GitHub Copilot, Figma, entornos cloud. Que aprendamos con lo que usan las empresas.</p>
+    </div>
+    <div class="prop-card">
+      <div class="prop-num">P — 06</div>
+      <span class="prop-icon">🤝</span>
+      <h3>Bienestar académico</h3>
+      <p>Defender carga académica razonable, evaluaciones transparentes y tutorías accesibles en materias críticas del programa.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BAND 2 -->
+<div class="band">
+  <div class="band-inner" style="animation-direction:reverse; animation-duration:22s">
+    <span class="band-item">PLAN DE ESTUDIOS</span>
+    <span class="band-item hi">ACTUALIZACIÓN CURRICULAR</span>
+    <span class="band-item">PRÁCTICAS EMPRESARIALES</span>
+    <span class="band-item hi">VOZ ESTUDIANTIL</span>
+    <span class="band-item">BIENESTAR ACADÉMICO</span>
+    <span class="band-item hi">HERRAMIENTAS REALES</span>
+    <span class="band-item">PLAN DE ESTUDIOS</span>
+    <span class="band-item hi">ACTUALIZACIÓN CURRICULAR</span>
+    <span class="band-item">PRÁCTICAS EMPRESARIALES</span>
+    <span class="band-item hi">VOZ ESTUDIANTIL</span>
+    <span class="band-item">BIENESTAR ACADÉMICO</span>
+    <span class="band-item hi">HERRAMIENTAS REALES</span>
+  </div>
+</div>
+
+<!-- DISCURSO -->
+<div class="section" id="discurso">
+  <div class="s-label">03 — Discurso</div>
+  <div class="s-title">Lo que vas<br>a <em>decir</em></div>
+
+  <div class="discurso-wrap">
+    <div class="discurso-nav">
+      <div class="d-tab active" onclick="showBlock(0, this)">
+        <div class="d-tab-label">Bloque 01</div>
+        <h4>Apertura</h4>
+        <div class="d-tab-time">~30 seg</div>
+      </div>
+      <div class="d-tab" onclick="showBlock(1, this)">
+        <div class="d-tab-label">Bloque 02</div>
+        <h4>Credenciales</h4>
+        <div class="d-tab-time">~45 seg</div>
+      </div>
+      <div class="d-tab" onclick="showBlock(2, this)">
+        <div class="d-tab-label">Bloque 03</div>
+        <h4>Propuestas</h4>
+        <div class="d-tab-time">~90 seg</div>
+      </div>
+      <div class="d-tab" onclick="showBlock(3, this)">
+        <div class="d-tab-label">Bloque 04</div>
+        <h4>Cierre</h4>
+        <div class="d-tab-time">~30 seg</div>
+      </div>
+    </div>
+
+    <div class="discurso-content">
+
+      <div class="d-block visible">
+        <div class="d-block-eyebrow">Apertura · 30 segundos</div>
+        <p>
+          "Buenas tardes a todos. Me llamo <strong>[tu nombre]</strong> y soy estudiante de [semestre] semestre de Tecnología en Desarrollo del Software.
+          Estoy aquí porque creo que llevamos semestres hablando entre nosotros de problemas que nunca llegan a las personas que pueden cambiarlos.
+          Quiero ser quien lleve esa conversación al lugar donde realmente importa: el Comité Curricular."
+        </p>
+        <div class="d-tip">🎤 Habla despacio, mira al público, no al papel. Los primeros 10 segundos deciden si te escuchan el resto.</div>
+      </div>
+
+      <div class="d-block">
+        <div class="d-block-eyebrow">Credenciales · 45 segundos</div>
+        <p>
+          "Estoy en [semestre], ya he cursado más de la mitad del programa. He vivido de primera mano cómo se siente
+          estudiar tecnologías que el mercado ya dejó atrás, cómo se siente no tener claridad sobre qué se decide en el comité,
+          y cómo se siente llegar a las prácticas sin las herramientas que las empresas esperan.
+          No hablo desde afuera — <strong>hablo desde la misma experiencia que ustedes</strong>."
+        </p>
+        <div class="d-tip">🎤 Aquí conectas emocionalmente. "Yo también lo viví" genera más confianza que cualquier propuesta.</div>
+      </div>
+
+      <div class="d-block">
+        <div class="d-block-eyebrow">Propuestas · 90 segundos</div>
+        <p>
+          "Si me eligen como representante, voy a trabajar en tres frentes.
+          Primero: <strong>actualización real del currículo</strong> — proponer la revisión de materias y la inclusión de herramientas que el sector usa hoy.
+          Segundo: <strong>comunicación transparente</strong> — que cada estudiante sepa mensualmente qué se decide sobre su programa.
+          Tercero: <strong>mejores condiciones para las prácticas</strong> — más convenios, más acompañamiento, más preparación para el mundo real."
+        </p>
+        <div class="d-tip">🎤 Levanta un dedo por cada punto. Ayuda al público a memorizar y demuestra que tienes un plan, no solo ideas.</div>
+      </div>
+
+      <div class="d-block">
+        <div class="d-block-eyebrow">Cierre · 30 segundos</div>
+        <p>
+          "El Comité Curricular toma decisiones que afectan lo que estudian hoy los de primero
+          y lo que van a encontrar en el trabajo los de sexto.
+          Necesita una voz estudiantil que conozca el programa, que escuche a sus compañeros y que no tenga miedo de hablar.
+          <strong>Esa voz puede ser la mía — con tu apoyo, lo será.</strong> Muchas gracias."
+        </p>
+        <div class="d-tip">🎤 Pausa larga al terminar. Contacto visual. No digas "eso es todo" — tu última frase ya fue el cierre.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- REDES -->
+<div class="section" id="redes">
+  <div class="s-label">04 — Redes sociales</div>
+  <div class="s-title">Cómo llegar<br>a tus <em>compas</em></div>
+
+  <div class="redes-grid">
+    <div class="red-card">
+      <div class="red-platform">Instagram</div>
+      <div class="red-title">Feed<br>+ Stories</div>
+      <div class="post-item">
+        <div class="post-tag">Post 1 — Lanzamiento</div>
+        <p>Foto tuya, fondo oscuro, texto encima: "Me postulé. Ahora necesito tu voto. 🖥️ #TDSconVoz #UTP"</p>
+      </div>
+      <div class="post-item">
+        <div class="post-tag">Reel 30 seg</div>
+        <p>"3 cosas que voy a cambiar si entro al comité curricular..." — texto animado, música lo-fi.</p>
+      </div>
+      <div class="post-item">
+        <div class="post-tag">Story interactiva ⭐</div>
+        <p>Encuesta: "¿Qué le cambiarías al programa?" Lleva los resultados al foro como evidencia real.</p>
+      </div>
+    </div>
+
+    <div class="red-card">
+      <div class="red-platform">WhatsApp</div>
+      <div class="red-title">Grupos<br>de semestre</div>
+      <div class="post-item">
+        <div class="post-tag">Lanzamiento</div>
+        <p>"Hola! Me lancé como representante estudiantil. Si tienen algo que quieran que lleve al comité, escríbanme 🙏 — [nombre]"</p>
+      </div>
+      <div class="post-item">
+        <div class="post-tag">Pre-foro</div>
+        <p>"Mañana es el foro de candidatos. Voy a hablar de las cosas que nos afectan a todos 💪 ¡Los espero!"</p>
+      </div>
+      <div class="post-item">
+        <div class="post-tag">Post-foro</div>
+        <p>"Gracias a los que fueron 🙌 Aquí el resumen de mis propuestas [link]. ¿Preguntas? Aquí estoy."</p>
+      </div>
+    </div>
+
+    <div class="red-card">
+      <div class="red-platform">LinkedIn</div>
+      <div class="red-title">Diferenci-<br>ador clave</div>
+      <div class="post-item">
+        <div class="post-tag">Post de postulación</div>
+        <p>"Me lancé como representante estudiantil en TDS – UTP. Porque los que estudiamos tecnología deberíamos tener voz en cómo se enseña. #Liderazgo #UTP"</p>
+      </div>
+      <div class="post-item">
+        <div class="post-tag">¿Por qué LinkedIn importa?</div>
+        <p>Demuestra madurez profesional. Docentes y directivos también están ahí. Es un diferenciador real frente a otros candidatos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS FORO -->
+<div class="section" id="foro" style="padding-bottom: 0">
+  <div class="s-label">05 — Día del foro</div>
+  <div class="s-title">Tips para<br><em>brillar</em></div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <p><strong>Llega 10 minutos antes.</strong> Conoce el espacio, saluda moderadores, ubícate. La confianza se construye antes de hablar.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <p><strong>No leas el discurso.</strong> Lleva una tarjeta con los puntos clave, pero habla mirando a la gente.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <p><strong>Empieza con algo real.</strong> Una anécdota tuya engancha más que cualquier frase genérica de campaña.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <p>Ante preguntas difíciles: <strong>"Quiero investigar eso con los estudiantes antes de proponer algo."</strong> Muestra humildad y método.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <p><strong>Cierra con fuerza.</strong> Tu última frase es la que se queda. Memorízala y dila con intención y pausa.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-title">¿Listo para<br><span>ganar?</span></div>
+  <p class="cta-sub">Tu experiencia en el programa es tu mayor credencial. Ahora solo falta la voz.</p>
+  <a href="#propuestas" class="cta-btn">VER MIS PROPUESTAS →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">TDS <span>con VOZ</span></div>
+  <p>Representación Estudiantil · Comité Curricular<br>Tecnología en Desarrollo del Software · UTP Pereira · 2025</p>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a, .prop-card, .tip-card, .d-tab, .pill, .cta-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+
+// Discurso tabs
+function showBlock(idx, tab) {
+  document.querySelectorAll('.d-block').forEach((b,i) => b.classList.toggle('visible', i === idx));
+  document.querySelectorAll('.d-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+}
+</script>
+</body>
+</html>
